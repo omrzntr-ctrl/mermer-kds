@@ -1,0 +1,4 @@
+{"id": "./", "name": "Mermer Ocağı KDS", "short_name": "Mermer KDS", "description": "Mermer ocağında işe başlama kontrolü ve karar desteği", "lang": "tr",
+ "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f4f3ef", "theme_color": "#1d3b38",
+ "icons": [{"src": "simge-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "simge-512.png", "sizes": "512x512", "type": "image/png"},
+           {"src": "simge-maske.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}

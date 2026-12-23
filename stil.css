@@ -1,0 +1,33 @@
+:root{color-scheme:light dark;--zemin:#f4f3ef;--yuzey:#fff;--yazi:#1b1f1e;--soluk:#5b625f;--cizgi:#d5d4cd;--ana:#1d3b38;--anayazi:#fff;
+--kir:#b3211f;--kirz:#fdeceb;--sar:#7a5200;--sarz:#fff3d6;--yes:#1c6b3a;--yesz:#e5f4ea;--mavi:#257de0}
+@media (prefers-color-scheme:dark){:root{--zemin:#141817;--yuzey:#1f2524;--yazi:#eef0ee;--soluk:#a9b1ae;--cizgi:#3a4341;--ana:#8fc7bf;--anayazi:#10201e;
+--kir:#ff8f8b;--kirz:#43201f;--sar:#f5c55c;--sarz:#3c2f12;--yes:#80d39d;--yesz:#1a3525}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#1d3b38;color:#fff}
+h1{font-size:19px;margin:0}#baglanti{font-size:14px;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(170px + env(safe-area-inset-bottom))}
+h2{font-size:21px;margin:26px 0 8px;line-height:1.25}h2:first-child{margin-top:4px}
+p{margin:6px 0}.not{color:var(--soluk);font-size:15px}
+label.alan{display:block;margin:14px 0 0;font-weight:600}
+select,input[type=date],input[type=number]{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 12px;font:inherit;color:inherit;background:var(--yuzey);border:1px solid var(--soluk);border-radius:8px}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.dugme{display:block;width:100%;min-height:52px;margin-top:14px;padding:10px 16px;border-radius:8px;border:1px solid var(--ana);background:var(--ana);color:var(--anayazi);font-weight:650}
+.dugme.ikincil{background:transparent;color:var(--ana)}
+.madde{padding:14px 0;border-bottom:1px solid var(--cizgi)}.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ikili button{min-height:50px;border-radius:8px;border:1px solid var(--soluk);background:var(--yuzey);color:inherit}
+.ikili button[aria-pressed=true]{font-weight:700;border-width:2px}.ikili .tamam[aria-pressed=true]{background:var(--yesz);border-color:var(--yes);color:var(--yes)}
+.ikili .dur[aria-pressed=true]{background:var(--kirz);border-color:var(--kir);color:var(--kir)}
+.isaret{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--cizgi)}.isaret input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--yes)}
+.kutu{padding:16px;border-radius:10px;border:2px solid}.kutu strong{display:block;font-size:22px;line-height:1.25}
+.Kırmızı{background:var(--kirz);color:var(--kir);border-color:var(--kir)}.Sarı{background:var(--sarz);color:var(--sar);border-color:var(--sar)}.Yeşil{background:var(--yesz);color:var(--yes);border-color:var(--yes)}
+ul{margin:6px 0;padding-left:22px}li{margin:7px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:9px 6px 9px 0;border-bottom:1px solid var(--cizgi);vertical-align:top}th:last-child,td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+.cubuk{height:8px;margin-top:4px;border-radius:4px;background:var(--cizgi)}.cubuk i{display:block;height:100%;border-radius:4px;background:var(--mavi)}
+.kayit{padding:14px 0;border-bottom:1px solid var(--cizgi)}.sil{border:0;background:none;color:var(--kir);min-height:44px;padding:8px 0;text-decoration:underline}
+#alt{position:fixed;inset:auto 0 0;background:var(--yuzey);border-top:1px solid var(--cizgi);padding-bottom:env(safe-area-inset-bottom)}
+#karar{display:block;width:100%;min-height:52px;padding:8px 16px;border:0;border-bottom:1px solid;font-weight:700;text-align:left}
+nav{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;margin:auto}nav button{min-height:56px;padding:4px;border:0;border-top:3px solid transparent;background:none;color:var(--soluk);font-size:15px}
+nav button[aria-current=page]{color:var(--ana);border-top-color:var(--ana);font-weight:700}
+#bildirim{position:fixed;left:16px;right:16px;bottom:calc(126px + env(safe-area-inset-bottom));max-width:608px;margin:auto;padding:12px 16px;border-radius:8px;background:var(--yazi);color:var(--zemin);z-index:2}
+#bildirim button{margin-left:12px;min-height:40px;border:1px solid;border-radius:6px;background:none;color:inherit}
