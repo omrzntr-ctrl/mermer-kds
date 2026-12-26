@@ -18,7 +18,7 @@ const liste = L => h("ul", {}, L.map(x => h("li", {}, x)));
 function bildir(metin, dugme, is) { const b = $("#bildirim"); b.replaceChildren(metin, ...(dugme ? [h("button", { onclick: is }, dugme)] : [])); b.hidden = false; clearTimeout(bildir.t); if (!dugme) bildir.t = setTimeout(() => b.hidden = true, 5000); }
 const G = () => ({ ...D.g, ...M.tarihten(D.tarih) });
 function sonuc() { const g = G(), L = M.isbasi(g.IS), eksik = L.filter(x => !D.isbasi.has(x)).length; return { g, eksik, ...M.duzey(g.IS, D.dur, eksik) }; }
-function kontrolSil(neden) { const v = Object.keys(D.dur).length || D.isbasi.size; D.dur = {}; D.isbasi = new Set(); if (v && neden) bildir(neden); }
+function kontrolSil(neden) { const v = Object.keys(D.dur).length || D.isbasi.size; D.dur = {}; D.isbasi = new Set(); D.son = D.once = null; if (v && neden) bildir(neden); }
 
 function secim(ad, deger, sec, degis, bos = true) {
   return h("label", { className: "alan" }, ad, h("select", { onchange: e => { degis(e.target.value || null); ciz(); } },
@@ -75,7 +75,7 @@ const EKRAN = {
       h("h2", {}, "KKD"), liste([...V.kart.kkd_temel, ...kart.kkd]),
       h("h2", {}, "Kaza olursa hangi tür?"), Object.entries(T.olay).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([o, p]) => h("div", { className: "madde" }, `${o}: ${yuzde(p, 0)}`, h("div", { className: "cubuk" }, h("i", { style: `width:${100 * p}%` })), V.olay_onlem[o] ? h("div", { className: "not" }, V.olay_onlem[o]) : null)),
       h("p", {}, `Kaza olursa ağır olma olasılığı ${yuzde(T.agir)} (%95 aralık ${yuzde(T.aralik[0])}–${yuzde(T.aralik[1])}).`),
-      h("p", { className: "not" }, "Bu tahmin zayıftır ve kaza olma olasılığı değildir; karar buna göre verilmez."),
+      h("p", { className: "not" }, "Bu tahmin zayıftır ve kaza olma olasılığı değildir; karar buna göre verilmez. Kontrol listesini işaretlemek bu yüzdeyi değiştirmez: SGK kayıtlarında bu maddeler yok, etkileri hesaplanamaz."),
       h("h2", {}, "Kaydet"), h("label", { className: "alan" }, "Bu işte çalışan sayısı", h("input", { type: "number", min: 1, max: 500, inputMode: "numeric", value: D.calisan, onchange: e => { D.calisan = Math.min(500, Math.max(1, Math.round(+e.target.value) || 1)); e.target.value = D.calisan; } })),
       h("button", { className: "dugme", onclick: () => kaydet(S, T, K) }, "Değerlendirmeyi kaydet")];
   },
@@ -110,7 +110,10 @@ async function aktar() {
   const u = URL.createObjectURL(f); h("a", { href: u, download: f.name }).click(); setTimeout(() => URL.revokeObjectURL(u), 10000);
 }
 
-function kararCiz() { const S = sonuc(), k = $("#karar"); k.hidden = D.sekme !== "kontrol"; k.className = S.duzey; const n = S.bakilmadi.length + S.eksik; k.textContent = `${SIMGE[S.duzey]} ${S.karar}` + (n && !S.dur.length ? ` · açık ${acikYaz(S)}, ${n} madde` : ""); }
+function kararCiz() { const S = sonuc(), k = $("#karar"); k.hidden = D.sekme !== "kontrol"; k.className = S.duzey; const n = S.acik.eksik;
+  if (D.son?.is !== S.g.IS) D.once = null; else if (D.son.n !== n) D.once = D.son.n;      // son işaretlemeden önceki açık
+  D.son = { is: S.g.IS, n };
+  k.replaceChildren(`${SIMGE[S.duzey]} ${S.karar}`, h("span", { className: "canli" }, `Açık ${acikYaz(S)} · ${S.acik.toplam - n}/${S.acik.toplam} madde tamam` + (D.once == null ? "" : ` · önce ${yuzde(D.once / S.acik.toplam, 0)}`))); }
 function ciz(odakKoru) {
   const a = document.activeElement, i = odakKoru ? [...document.querySelectorAll("#icerik button")].indexOf(a) : -1;
   $("#icerik").replaceChildren(...EKRAN[D.sekme]().flat(3).filter(x => x)); kararCiz();
