@@ -24,6 +24,7 @@ function secim(ad, deger, sec, degis, bos = true) {
   return h("label", { className: "alan" }, ad, h("select", { onchange: e => { degis(e.target.value || null); ciz(); } },
     bos && h("option", { value: "", selected: deger == null }, BOS), sec.map(([d, y]) => h("option", { value: d, selected: d === deger }, y))));
 }
+const acikYaz = S => yuzde(S.acik.eksik / S.acik.toplam, 0);
 const duz = L => L.map(x => [x, x]);
 
 const EKRAN = {
@@ -53,10 +54,15 @@ const EKRAN = {
   sonuc() {
     const S = sonuc(), g = S.g, it = V.isler[g.IS], T = M.tahmin(g), K = M.kosulPuani(g, D.hava), kart = V.kart.isler[g.IS], tl = M.talimat(g);
     const etki = r => r.deger == null ? "" : r.rr === 1 ? "karşılaştırma koşulu" : `${r.degisken === "VARDIYA" ? "ağır olma oranı" : "kaza sıklığı"} ${sayi(r.rr)} (${sayi(r.alt)}–${sayi(r.ust)})`;
+    const dis = K.satir.filter(r => ["HAVA", "SICAKLIK"].includes(r.degisken) && r.uzman).map(r => r.deger);
     const ek = [g.MESLEKI_EGITIM === "Yok" && "Mesleki eğitimi olmayan çalışanı usta yanında çalıştır, yalnız bırakma", g.YAS === "18-24" && "Genç çalışana gözetim sağla"].filter(Boolean);
     const on = [...V.is_onlem[g.IS].map(([t, x]) => `${t}: ${x}`), ...ek.map(x => "İdari: " + x)];
     return [h("h2", {}, g.IS), h("div", { className: "kutu " + S.duzey }, h("strong", {}, `${SIMGE[S.duzey]} ${S.duzey}: ${S.karar}`), S.dur.length > 0 && liste(S.dur),
         (S.bakilmadi.length > 0 || S.eksik > 0) && h("p", {}, `Kalan: ${S.bakilmadi.length} DUR koşulu, ${S.eksik} işbaşı maddesi`)),
+      h("div", { className: "gosterge" }, h("div", {}, h("span", { className: "not" }, "Değiştirilemeyen risk"), h("b", {}, `${SIMGE[S.temel]} ${S.temel}`), h("span", { className: "not" }, "İşin geçmişinden gelir")),
+        h("div", {}, h("span", { className: "not" }, "Kapatılabilir açık"), h("b", {}, `${S.acik.eksik ? "⛔" : "✅"} ${acikYaz(S)}`), h("span", { className: "not" }, "Çalışma sınırı %0"))),
+      h("p", { className: "not" }, (S.acik.eksik ? `${S.acik.toplam} maddenin ${S.acik.eksik} tanesi açık. Açık %0 olmadan işe başlanmaz. ` : "Bütün maddeler tamam; bu, riskin sıfır olduğu anlamına gelmez. ")
+        + (dis.length ? `Bugünün havası da ek önlem istiyor: ${dis.join(", ")}. ` : "") + "Buzlanma, yıldırım veya duraysız kademe varsa açık %0 olsa da işi ertele. Bu oran kaza olasılığı değildir."),
       h("p", {}, `Bu işte ${binlik(it.kaza)} kaza kayıtlı: ${it.olum} ölümlü (${yuzde(it.olum_pay)}; bütün işler ${yuzde(V.taban.olum)}), ${it.agir} ağır (${yuzde(it.agir_pay)}; bütün işler ${yuzde(V.taban.agir)}).`),
       S.duzey === "Yeşil" && h("p", { className: "not" }, "Yeşil «güvenli» demek değildir; geçmişte ağır sonuç kanıtı zayıftır."),
       h("h2", {}, `Koşul puanı: ${K.puan} / ${K.enCok}`),
@@ -91,12 +97,12 @@ function oku() { try { return JSON.parse(localStorage.getItem(DEPO)) || []; } ca
 function yaz(L) { try { localStorage.setItem(DEPO, JSON.stringify(L)); return true; } catch { bildir("Kaydedilemedi: telefonun depolama alanı kapalı veya dolu."); return false; } }
 function kaydet(S, T, K) {
   const g = S.g, L = oku(), k = { id: Date.now(), zaman: new Date().toISOString(), tarih: D.tarih, is_adi: g.IS, vardiya: g.VARDIYA, calisan: D.calisan, duzey: S.duzey, karar: S.karar,
-    p_agir: +T.agir.toFixed(4), gun: g.GUN, hava: D.hava, sicaklik: g.SICAKLIK, kosul_puani: K.puan, sonuc: null };
+    p_agir: +T.agir.toFixed(4), gun: g.GUN, hava: D.hava, sicaklik: g.SICAKLIK, kosul_puani: K.puan, acik_oran: +(S.acik.eksik / S.acik.toplam).toFixed(4), sonuc: null };
   if (yaz([...L, k])) { navigator.storage?.persist?.(); kontrolSil(); git("kayit"); bildir("Kaydedildi. Sonraki iş için kontrol listesi sıfırlandı."); }
 }
 function csv(L) {
-  const s = ["id", "zaman", "tarih", "is_adi", "vardiya", "calisan", "duzey", "karar", "p_agir", "gun", "hava", "sicaklik", "kosul_puani", "sonuc"];
-  return "\ufeff" + [s, ...L.map(k => s.map(a => a === "p_agir" ? String(k[a]).replace(".", ",") : k[a] ?? ""))].map(r => r.map(x => `"${String(x).replaceAll('"', '""')}"`).join(";")).join("\r\n");
+  const s = ["id", "zaman", "tarih", "is_adi", "vardiya", "calisan", "duzey", "karar", "p_agir", "gun", "hava", "sicaklik", "kosul_puani", "acik_oran", "sonuc"];
+  return "\ufeff" + [s, ...L.map(k => s.map(a => ["p_agir", "acik_oran"].includes(a) ? String(k[a] ?? "").replace(".", ",") : k[a] ?? ""))].map(r => r.map(x => `"${String(x).replaceAll('"', '""')}"`).join(";")).join("\r\n");
 }
 async function aktar() {
   const f = new File([csv(oku())], `kds_kayitlar_${bugun()}.csv`, { type: "text/csv" });
@@ -104,7 +110,7 @@ async function aktar() {
   const u = URL.createObjectURL(f); h("a", { href: u, download: f.name }).click(); setTimeout(() => URL.revokeObjectURL(u), 10000);
 }
 
-function kararCiz() { const S = sonuc(), k = $("#karar"); k.hidden = D.sekme !== "kontrol"; k.className = S.duzey; const n = S.bakilmadi.length + S.eksik; k.textContent = `${SIMGE[S.duzey]} ${S.karar}` + (n && !S.dur.length ? ` · kalan ${n}` : ""); }
+function kararCiz() { const S = sonuc(), k = $("#karar"); k.hidden = D.sekme !== "kontrol"; k.className = S.duzey; const n = S.bakilmadi.length + S.eksik; k.textContent = `${SIMGE[S.duzey]} ${S.karar}` + (n && !S.dur.length ? ` · açık ${acikYaz(S)}, ${n} madde` : ""); }
 function ciz(odakKoru) {
   const a = document.activeElement, i = odakKoru ? [...document.querySelectorAll("#icerik button")].indexOf(a) : -1;
   $("#icerik").replaceChildren(...EKRAN[D.sekme]().flat(3).filter(x => x)); kararCiz();

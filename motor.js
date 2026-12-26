@@ -32,7 +32,7 @@
       const L = durlar(is), v = L.filter(k => dur[k] === true), b = L.filter(k => dur[k] == null), d = v.length ? "Kırmızı" : V.isler[is].duzey;
       const karar = v.length ? "DUR, işe başlama" : b.length || eksik ? "Kontrol tamamlanmadan işe başlama"
         : { "Kırmızı": "Yetkili onayı ve gözetimle başla", "Sarı": "Ek denetimle başla", "Yeşil": "Standart kontrolle başla" }[d];
-      return { duzey: d, karar, dur: v, bakilmadi: b };
+      return { duzey: d, karar, dur: v, bakilmadi: b, temel: V.isler[is].duzey, acik: { eksik: v.length + b.length + eksik, toplam: L.length + isbasi(is).length } };
     }
     return { secenek, tarihten, tahmin, durlar, isbasi, talimat, kosulPuani, duzey };
   }
