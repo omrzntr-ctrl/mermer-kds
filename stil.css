@@ -21,6 +21,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--mavi);
 .isaret{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--cizgi)}.isaret input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--yes)}
 .kutu{padding:16px;border-radius:10px;border:2px solid}.kutu strong{display:block;font-size:22px;line-height:1.25}
 .Kırmızı{background:var(--kirz);color:var(--kir);border-color:var(--kir)}.Sarı{background:var(--sarz);color:var(--sar);border-color:var(--sar)}.Yeşil{background:var(--yesz);color:var(--yes);border-color:var(--yes)}
+details{margin:24px 0 8px;border-top:1px solid var(--cizgi)}summary{min-height:48px;padding:12px 0;cursor:pointer;font-weight:600}
 .canli{display:block;font-weight:400}
 .gosterge{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}.gosterge>div{padding:12px;border:1px solid var(--cizgi);border-radius:8px;background:var(--yuzey)}.gosterge b{display:block;font-size:22px;margin:4px 0}.gosterge span{display:block}
 ul{margin:6px 0;padding-left:22px}li{margin:7px 0}

@@ -1,5 +1,5 @@
 // mobil.py üretir; elle değiştirmeyin.
-const ONBELLEK = "kds-601c00891f2f", DOSYALAR = ["./", "index.html", "stil.css", "veri.js", "motor.js", "app.js", "manifest.webmanifest", "simge-192.png", "simge-512.png", "simge-maske.png"];
+const ONBELLEK = "kds-86ffe097c553", DOSYALAR = ["./", "index.html", "stil.css", "veri.js", "motor.js", "app.js", "manifest.webmanifest", "simge-192.png", "simge-512.png", "simge-maske.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(DOSYALAR.map(d => new Request(d, {cache: "reload"}))))));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("kds-") && x !== ONBELLEK).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("message", e => { if (e.data === "gec") self.skipWaiting(); });

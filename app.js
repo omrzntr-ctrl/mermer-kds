@@ -74,10 +74,11 @@ const EKRAN = {
       h("h2", {}, "Kalıcı önlemler"), on.length ? liste(on) : h("p", { className: "not" }, "Tezin önlem matrisinde bu işe özgü satır yok; kontrol maddelerini uygula."),
       h("h2", {}, "KKD"), liste([...V.kart.kkd_temel, ...kart.kkd]),
       h("h2", {}, "Kaza olursa hangi tür?"), Object.entries(T.olay).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([o, p]) => h("div", { className: "madde" }, `${o}: ${yuzde(p, 0)}`, h("div", { className: "cubuk" }, h("i", { style: `width:${100 * p}%` })), V.olay_onlem[o] ? h("div", { className: "not" }, V.olay_onlem[o]) : null)),
-      h("p", {}, `Kaza olursa ağır olma olasılığı ${yuzde(T.agir)} (%95 aralık ${yuzde(T.aralik[0])}–${yuzde(T.aralik[1])}).`),
-      h("p", { className: "not" }, "Bu tahmin zayıftır ve kaza olma olasılığı değildir; karar buna göre verilmez. Kontrol listesini işaretlemek bu yüzdeyi değiştirmez: SGK kayıtlarında bu maddeler yok, etkileri hesaplanamaz."),
       h("h2", {}, "Kaydet"), h("label", { className: "alan" }, "Bu işte çalışan sayısı", h("input", { type: "number", min: 1, max: 500, inputMode: "numeric", value: D.calisan, onchange: e => { D.calisan = Math.min(500, Math.max(1, Math.round(+e.target.value) || 1)); e.target.value = D.calisan; } })),
-      h("button", { className: "dugme", onclick: () => kaydet(S, T, K) }, "Değerlendirmeyi kaydet")];
+      h("button", { className: "dugme", onclick: () => kaydet(S, T, K) }, "Değerlendirmeyi kaydet"),
+      h("details", {}, h("summary", {}, "Geçmiş veri: ağır olma olasılığı"),
+      h("p", {}, `Kaza olursa ağır olma olasılığı ${yuzde(T.agir)} (%95 aralık ${yuzde(T.aralik[0])}–${yuzde(T.aralik[1])}).`),
+      h("p", { className: "not" }, "Bu tahmin zayıftır ve kaza olma olasılığı değildir; karar buna göre verilmez. Kontrol listesini işaretlemek bu yüzdeyi değiştirmez: SGK kayıtlarında bu maddeler yok, etkileri hesaplanamaz."))];
   },
   kayit() {
     const L = oku();
